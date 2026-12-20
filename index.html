@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caesar Cipher Lab</title>
+<link rel="stylesheet" href="./style.css?v=2">
+</head>
+<body>
+<svg class="board" aria-hidden="true" viewBox="0 0 1440 920" preserveAspectRatio="none">
+<defs>
+<g id="traces" stroke-width="1.4">
+<path d="M-2 15 H252 l52 52 H376 l40 40 h125"/>
+<circle cx="541" cy="107" r="3"/>
+<path d="M-2 27 H232 l52 52 H356 l40 40 h133"/>
+<circle cx="529" cy="119" r="3"/>
+<path class="signal" pathLength="100" d="M-2 27 H232 l52 52 H356 l40 40 h133"/>
+<path d="M-2 39 H212 l52 52 H336 l40 40 h141"/>
+<circle cx="517" cy="131" r="3"/>
+<path d="M-2 51 H192 l52 52 H316 l40 40 h149"/>
+<circle cx="505" cy="143" r="3"/>
+<path d="M-2 63 H172 l52 52 H296 l40 40 h157"/>
+<circle cx="493" cy="155" r="3"/>
+<path d="M-2 75 H152 l52 52 H276 l40 40 h165"/>
+<circle cx="481" cy="167" r="3"/>
+<path class="signal" pathLength="100" d="M-2 75 H152 l52 52 H276 l40 40 h165"/>
+<path d="M-2 87 H132 l52 52 H256 l40 40 h173"/>
+<circle cx="469" cy="179" r="3"/>
+<path d="M-2 99 H112 l52 52 H236 l40 40 h181"/>
+<circle cx="457" cy="191" r="3"/>
+<path d="M10 150h104l45 45v72l33 33v120M0 165h108l38 38v71l30 30v87M0 180h100l33 33v69l27 27v56M0 195h94l26 26v66l24 24v32"/>
+<circle cx="192" cy="420" r="4"/>
+<circle cx="176" cy="391" r="4"/>
+<circle cx="160" cy="365" r="4"/>
+<circle cx="144" cy="343" r="4"/>
+</g>
+</defs>
+<use href="#traces" transform="translate(1440 60) scale(-1 1)"/>
+<use href="#traces" transform="translate(0 954) scale(1 -1)"/>
+<use href="#traces" transform="translate(1440 944) scale(-.65 -.7)"/>
+<use href="#traces" opacity=".44" transform="translate(-30 0) scale(.49 .7)"/>
+</svg>
+<header>
+<nav>
+<div class="brand">
+<svg viewBox="0 0 36 40" stroke-width="3">
+<path d="M32 11 18 3 4 11v18l14 8 14-8M26 15l-8-5-8 5v10l8 5 8-5M18 20h14"/>
+<circle cx="18" cy="20" r="2"/>
+</svg>Cipher Lab</div>
+<button id="guide" data-icon="book">How it works</button>
+<button id="team" data-icon="team">Team</button>
+</nav>
+</header>
+<main>
+<div class="intro">
+<h1>Caesar <span>Cipher</span>
+</h1>
+<p>Shift each letter by a fixed number of places in the alphabet.</p>
+</div>
+<div class="grid">
+<article>
+<div class="mode">
+<button id="enc" data-icon="lock" aria-pressed="true">Encrypt</button>
+<button id="dec" data-icon="unlock" aria-pressed="false">Decrypt</button>
+</div>
+<div class="field">
+<div class="row">
+<label for="source" id="from">Plaintext</label>
+<div class="actions">
+<span id="count" class="meta">
+</span>
+<button id="clear" data-icon="x">Clear</button>
+</div>
+</div>
+<textarea id="source" placeholder="Enter your message" spellcheck="false">HELLO WORLD</textarea>
+</div>
+<div class="field">
+<div class="row">
+<label for="output" id="to">Ciphertext</label>
+<button id="copy" data-icon="copy">Copy</button>
+</div>
+<textarea readonly id="output" placeholder="Result appears here" spellcheck="false">
+</textarea>
+</div>
+</article>
+<article class="dial">
+<div class="row">
+<h2>Shift key</h2>
+<button id="reset" data-icon="reset">Reset</button>
+</div>
+<svg id="wheel" viewBox="-181 -181 362 362" role="img" aria-label="Alphabet wheel">
+</svg>
+<div class="controls">
+<button id="minus" aria-label="Decrease shift">−</button>
+<input type="range" id="shift" aria-label="Shift key" min="0" max="25" value="3">
+<button id="plus" aria-label="Increase shift">+</button>
+</div>
+</article>
+</div>
+<footer>
+<i class="pair" data-icon="info">
+</i>For learning only. Avoid sensitive messages.<button id="example" data-icon="book">Try an example</button>
+</footer>
+<section class="grid extra">
+<article>
+<div class="row"><h2>Letter walkthrough</h2><button id="play">▶ Play</button></div>
+<p id="hint"></p>
+<div id="strip"></div>
+<div id="math" aria-live="polite"></div>
+</article>
+<article>
+<div class="row"><h2>Security analysis</h2><span class="weak">Weak</span></div>
+<div class="metrics">
+<div class="gauge"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43"/><circle id="arc" cx="50" cy="50" r="43" pathLength="100"/></svg><strong id="pct"></strong><small>Letters</small></div>
+<div><div id="stats"></div><p>All 26 shifts are weak. One leaves the message unchanged.</p></div>
+</div>
+</article>
+</section>
+<article id="notes">
+<div class="row"><h2>Cipher guide</h2><small id="page"></small></div>
+<div id="topics" role="group" aria-label="Guide topics"></div>
+<div id="lesson" aria-live="polite"></div>
+</article>
+<p class="end">Cipher Lab · Information Security</p></main>
+<dialog id="modal">
+<div class="row">
+<h2 id="title">
+</h2>
+<button id="closeBox" aria-label="Close" data-icon="x">
+</button>
+</div>
+<div id="content">
+</div>
+</dialog>
+<script src="./script.js?v=2">
+</script>
+</body>
+</html>
